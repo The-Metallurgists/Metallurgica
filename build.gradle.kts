@@ -1,11 +1,28 @@
 plugins {
     id("java-library")
+    id("maven-publish")
     id("idea")
     id("net.neoforged.moddev") version "2.0.148"
+    id("io.freefair.lombok") version "8.11"
 }
 
-version = "${property("minecraft_version")}-${property("mod_version")}"
+val modID = project.property("mod_id").toString()
+base {
+    archivesName.set(modID)
+}
+val ci = System.getenv("CI") != null && System.getenv("CI").toBoolean()
+val release = System.getenv("RELEASE") != null && System.getenv("RELEASE").toBoolean()
+val webhook = ci && !release
+val buildNumber: String? = System.getenv("GITHUB_RUN_NUMBER")
+
+version = "${property("minecraft_version")}-${property("mod_version")}${if (webhook) "-build.${buildNumber}" else ""}"
 group = "${property("mod_group_id")}"
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
 
 tasks.named<Wrapper>("wrapper") {
     distributionType = Wrapper.DistributionType.BIN
@@ -16,101 +33,41 @@ tasks.withType<Javadoc>().configureEach {
     (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
 }
 
-sourceSets.main {
-    resources {
-        srcDir("src/generated/resources")
-
-        exclude("**/*.bbmodel")
-
-        exclude("src/generated/**/.cache")
-    }
-}
-
-repositories {
-    mavenLocal()
-    mavenCentral()
-
-    maven("https://maven.createmod.net")
-    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
-    maven("https://maven.ithundxr.dev/snapshots")
-    maven("https://maven.blamejared.com")
-    maven("https://krystalsmaven.oreostack.uk/releases")
-    maven("https://krystalsmaven.oreostack.uk/snapshots")
-    maven("https://repo.sleeping.town/") {
-        content {
-            includeGroup("dev.emi")
-        }
-    }
-    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
-    maven("https://maven.terraformersmc.com/")
-    maven("https://maven.ryanhcode.dev/releases")
-
-    maven("https://api.modrinth.com/maven") {
-        content {
-            includeGroup("maven.modrinth")
-        }
-    }
-    maven("https://maven.realrobotix.me/master/") {
-        content {
-            includeGroup("com.rbasamoyai")
-        }
-    }
-    maven("https://maven.latvian.dev/releases") {
-        content {
-            includeGroup("dev.latvian.mods")
-            includeGroup("dev.latvian.apps")
-        }
-    }
-
-    maven("https://jitpack.io") {
-        content {
-            includeGroup("com.github.rtyley")
-        }
-    }
-}
-
-base {
-    archivesName.set(property("mod_id").toString())
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
-    withSourcesJar()
-    withJavadocJar()
+val localRuntime: Configuration = configurations.create("localRuntime")
+configurations.runtimeClasspath {
+    extendsFrom(localRuntime)
 }
 
 neoForge {
-    version = property("neo_version").toString()
+    version = "${property("neo_version")}"
 
     parchment {
-        mappingsVersion.set(property("parchment_mappings_version").toString())
-        minecraftVersion.set(property("parchment_minecraft_version").toString())
+        mappingsVersion.set(project.property("parchment_mappings_version").toString())
+        minecraftVersion.set(project.property("parchment_minecraft_version").toString())
     }
 
     runs {
-        create("client") {
+        register("client") {
             client()
 
-            systemProperty("neoforge.enabledGameTestNamespaces", property("mod_id").toString())
+            systemProperty("neoforge.enabledGameTestNamespaces", modID)
         }
 
-        create("server") {
+        register("server") {
             server()
             programArgument("--nogui")
-            systemProperty("neoforge.enabledGameTestNamespaces", property("mod_id").toString())
+            systemProperty("neoforge.enabledGameTestNamespaces", modID)
         }
-        create("gameTestServer") {
+
+        register("gameTestServer") {
             type = "gameTestServer"
-            systemProperty("neoforge.enabledGameTestNamespaces", property("mod_id").toString())
+            systemProperty("neoforge.enabledGameTestNamespaces", modID)
         }
 
-        create("data") {
+        register("data") {
             data()
-
             programArguments.addAll(
-                "--mod", property("mod_id").toString(),
+                "--mod", modID,
                 "--all",
                 "--output", file("src/generated/resources/").absolutePath,
                 "--existing", file("src/main/resources/").absolutePath
@@ -119,44 +76,82 @@ neoForge {
 
         configureEach {
             systemProperty("forge.logging.markers", "REGISTRIES")
-
-            logLevel.set(org.slf4j.event.Level.DEBUG)
+            logLevel = org.slf4j.event.Level.DEBUG
         }
     }
 
     mods {
-        create(property("mod_id").toString()) {
+        create("${property("mod_id")}") {
             sourceSet(sourceSets.main.get())
         }
     }
 }
 
-val localRuntime: Configuration = configurations.create("localRuntime")
-configurations.runtimeClasspath {
-    extendsFrom(localRuntime)
+sourceSets {
+    main {
+        resources.srcDir("src/generated/resources")
+    }
+}
+
+repositories {
+    flatDir {
+        dirs("lib")
+    }
+    mavenLocal()
+    mavenCentral()
+    maven("https://maven.createmod.net") // Create, Ponder, Flywheel
+    maven("https://mvn.devos.one/snapshots") // Registrate
+    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") // ForgeConfigAPIPort
+    maven("https://maven.blamejared.com") // JEI, Vazkii's Mods
+    maven("https://cursemaven.com")
+    maven("https://maven.ryanhcode.dev/releases")
+
+    maven {
+        name = "DevAuth Maven"
+        url = uri("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
+    }
+
+    maven {
+        url = uri("https://maven.metallurgists.dev/releases")
+    }
+    maven {
+        url = uri("https://maven.metallurgists.dev/snapshots")
+    }
+
+
+    maven {
+        url = uri("https://maven.latvian.dev/releases")
+        content {
+            includeGroup("dev.latvian.mods")
+            includeGroup("dev.latvian.apps")
+        }
+    }
+
+    maven {
+        url = uri("https://jitpack.io")
+        content {
+            includeGroup("com.github.rtyley")
+        }
+    }
 }
 
 dependencies {
     implementation("com.simibubi.create:create-${property("minecraft_version")}:${property("create_version")}:slim") { isTransitive = false }
-    implementation("net.createmod.ponder:ponder-neoforge:${property("ponder_version")}+mc${property("minecraft_version")}")
+    implementation("net.createmod.ponder:ponder-neoforge:${property("ponder_version")}+mc1.21.1")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${property("minecraft_version")}:${property("flywheel_version")}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${property("minecraft_version")}:${property("flywheel_version")}")
+
+    implementation("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
     implementation("com.tterrag.registrate:Registrate:${property("registrate_version")}")
-
-//    compileOnly("mezz.jei:jei-${property("minecraft_version")}-common-api:${property("jei_version")}")
-//    compileOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge-api:${property("jei_version")}")
-//    runtimeOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
-
-//    compileOnly("dev.emi:emi-neoforge:${property("emi_version")}:api")
-
-    //implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
 
     implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
 
-    implementation("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
-    implementation("dev.latvian.mods:rhino-neoforge:${property("rhino_version")}")
+    //Later
+    //compileOnly("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
+    //localRuntime("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
+    //interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
 
-    runtimeOnly("me.djtheredstoner:DevAuth-neoforge:1.2.1")
+    localRuntime("me.djtheredstoner:DevAuth-neoforge:1.2.1")
 }
 
 val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata") {
@@ -185,24 +180,58 @@ val generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
 
     from("src/main/templates")
     into("build/generated/sources/modMetadata")
-}
-sourceSets.main.get().resources.srcDir(generateModMetadata)
 
-neoForge {
-    ideSyncTask(generateModMetadata)
+
+    from("AGENTS.md")
+    from("LICENCE.md")
+    from("CONTRIBUTING.md")
 }
 
-tasks.withType<JavaCompile>().configureEach {
-    options.encoding = "UTF-8"
+// Include the output of "generateModMetadata" as an input directory for the build.
+// This works with both building through Gradle and the IDE.
+sourceSets["main"].resources.srcDir(generateModMetadata)
+neoForge.ideSyncTask(generateModMetadata)
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        register<MavenPublication>("mavenJava") {
+            from(components["java"])
+            artifactId = "${property("mod_id")}"
+        }
+    }
+    repositories {
+        maven {
+            name = "metallurgists-maven"
+            url = uri("https://maven.metallurgists.dev/${findProperty("krystalRepository") ?: "releases"}")
+            credentials {
+                username = "${findProperty("krystalMavenUser") ?: System.getenv("KRYSTAL_MAVEN_USER")}"
+                password = "${findProperty("krystalMavenToken") ?: System.getenv("KRYSTAL_MAVEN_PASSWORD")}"
+            }
+        }
+        maven {
+            name = "metallurgists-snapshot-maven"
+            url = uri("https://maven.metallurgists.dev/snapshots")
+            credentials {
+                username = "${findProperty("krystalMavenUser") ?: System.getenv("KRYSTAL_MAVEN_USER")}"
+                password = "${findProperty("krystalMavenToken") ?: System.getenv("KRYSTAL_MAVEN_PASSWORD")}"
+            }
+        }
+    }
 }
 
 idea {
     module {
-        isDownloadSources = true
-        isDownloadJavadoc = true
-
         for (fileName in listOf("run", "out", "logs")) {
             excludeDirs.add(file(fileName))
         }
     }
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
 }
