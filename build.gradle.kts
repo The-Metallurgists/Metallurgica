@@ -94,10 +94,6 @@ sourceSets {
 }
 
 repositories {
-    flatDir {
-        dirs("lib")
-    }
-    mavenLocal()
     mavenCentral()
     maven("https://maven.createmod.net") // Create, Ponder, Flywheel
     maven("https://mvn.devos.one/snapshots") // Registrate
@@ -111,12 +107,12 @@ repositories {
         url = uri("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
     }
 
-    maven {
-        url = uri("https://maven.metallurgists.dev/releases")
-    }
-    maven {
-        url = uri("https://maven.metallurgists.dev/snapshots")
-    }
+//    maven {
+//        url = uri("https://maven.metallurgists.dev/releases")
+//    }
+//    maven {
+//        url = uri("https://maven.metallurgists.dev/snapshots")
+//    }
 
 
     maven {
@@ -133,6 +129,18 @@ repositories {
             includeGroup("com.github.rtyley")
         }
     }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = uri("https://api.modrinth.com/maven")
+            }
+        }
+        filter {
+            includeGroup("maven.modrinth")
+        }
+    }
 }
 
 dependencies {
@@ -144,12 +152,13 @@ dependencies {
     implementation("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
     implementation("com.tterrag.registrate:Registrate:${property("registrate_version")}")
 
-    implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
+    //implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
+    implementation("maven.modrinth:hC1xYvnS:1.3.3a")
 
     //Later
-    //compileOnly("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
-    //localRuntime("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
-    //interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
+    compileOnly("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
+    localRuntime("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
+    interfaceInjectionData("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
 
     localRuntime("me.djtheredstoner:DevAuth-neoforge:1.2.1")
 }
