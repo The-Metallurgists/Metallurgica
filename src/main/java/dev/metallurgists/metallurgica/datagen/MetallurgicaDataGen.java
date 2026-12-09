@@ -22,7 +22,7 @@ public class MetallurgicaDataGen {
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         DataGenerator gen = event.getGenerator();
 
-        gen.addProvider(event.includeServer(), new MetallurgicaGLMProvider(output, lookupProvider));
-        gen.addProvider(event.includeServer(), new MetallurgicaBiomeTagProvider(output, lookupProvider, existingFileHelper));
+        event.addProvider(new MetallurgicaGLMProvider(output, lookupProvider));
+        event.addProvider(new MetallurgicaBiomeTagProvider(output, lookupProvider, existingFileHelper));
     }
 }
