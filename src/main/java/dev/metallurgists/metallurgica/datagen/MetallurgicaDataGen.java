@@ -11,6 +11,7 @@ import dev.metallurgists.metallurgica.datagen.tag.MetallurgicaRegistrateTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -22,6 +23,13 @@ import java.util.function.BiConsumer;
 
 @EventBusSubscriber(modid = Metallurgica.MOD_ID)
 public class MetallurgicaDataGen {
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void gatherDataHighPriority(GatherDataEvent event) {
+        if (event.getMods().contains(Metallurgica.MOD_ID))
+            addExtraRegistrateData();
+    }
+
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent event) {
         PackOutput output = event.getGenerator().getPackOutput();
