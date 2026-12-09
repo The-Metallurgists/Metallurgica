@@ -1,5 +1,6 @@
-package dev.metallurgists.metallurgica;
+package dev.metallurgists.metallurgica.client;
 
+import dev.metallurgists.metallurgica.Metallurgica;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
