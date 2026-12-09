@@ -1,4 +1,10 @@
 {
+  "creative_mode_tab.metallurgica.main": "Metallurgica",
+  "item.metallurgica.cobalt_dust": "Cobalt Dust",
+  "item.metallurgica.cobalt_ingot": "Cobalt Ingot",
+  "item.metallurgica.cobalt_nugget": "Cobalt Nugget",
+  "item.metallurgica.cobalt_sheet": "Cobalt Sheet",
   "item.metallurgica.hematite": "Hematite",
+  "metallurgica.section.metals": "Metals",
   "metallurgica.section.minerals": "Minerals"
 }

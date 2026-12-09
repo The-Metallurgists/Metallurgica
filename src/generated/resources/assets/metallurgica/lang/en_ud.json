@@ -1,4 +1,10 @@
 {
+  "creative_mode_tab.metallurgica.main": "ɐɔıbɹnןןɐʇǝW",
+  "item.metallurgica.cobalt_dust": "ʇsnᗡ ʇןɐqoƆ",
+  "item.metallurgica.cobalt_ingot": "ʇobuI ʇןɐqoƆ",
+  "item.metallurgica.cobalt_nugget": "ʇǝbbnN ʇןɐqoƆ",
+  "item.metallurgica.cobalt_sheet": "ʇǝǝɥS ʇןɐqoƆ",
   "item.metallurgica.hematite": "ǝʇıʇɐɯǝH",
+  "metallurgica.section.metals": "sןɐʇǝW",
   "metallurgica.section.minerals": "sןɐɹǝuıW"
 }

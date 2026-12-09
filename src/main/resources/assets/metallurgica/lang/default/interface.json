@@ -1,3 +1,5 @@
 {
-  "metallurgica.section.minerals": "Minerals"
+  "creative_mode_tab.metallurgica.main": "Metallurgica",
+  "metallurgica.section.minerals": "Minerals",
+  "metallurgica.section.metals": "Metals"
 }

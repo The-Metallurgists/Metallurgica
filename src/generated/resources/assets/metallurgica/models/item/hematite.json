@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "metallurgica:item/hematite"
+    "layer0": "metallurgica:item/material/hematite/mineral"
   }
 }

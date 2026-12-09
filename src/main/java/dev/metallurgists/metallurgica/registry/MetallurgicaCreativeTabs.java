@@ -35,9 +35,12 @@ public class MetallurgicaCreativeTabs {
 
     public static List<Section> sections() {
         return List.of(
-            new Section("minerals", List.of(
-                    List.of(MetallurgicaItems.HEMATITE)
-            ))
+                new Section("minerals", List.of(
+                        List.of(MetallurgicaItems.HEMATITE)
+                )),
+                new Section("metals", List.of(
+                        List.of(MetallurgicaItems.COBALT_INGOT, MetallurgicaItems.COBALT_NUGGET, MetallurgicaItems.COBALT_SHEET, MetallurgicaItems.COBALT_DUST)
+                ))
         );
     }
 

@@ -8,7 +8,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public enum MetMaterial {
-    HEMATITE
+    HEMATITE,
+
+    COBALT
     ;
 
     public final String name;
