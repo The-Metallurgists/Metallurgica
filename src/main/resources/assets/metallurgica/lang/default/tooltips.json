@@ -1,13 +1,3 @@
 {
-  "metallurgica.item_appendages.impure": "Impure",
-  "metallurgica.tooltips.impurities": "Impurities:",
-  "metallurgica.impurity.tin": "Tin",
-  "metallurgica.impurity.unknown": "Missing Translation for %s",
-  "metallurgica.impurity.debug": "Debug Impurity",
-  "metallurgica.tooltip.selected_mode": "Selected Mode",
 
-  "metallurgica.tooltip.tank_lining.durability": "Durability:",
-  "metallurgica.tooltip.tank_lining.corrosion_resistant": "Corrosion Resistant",
-  "metallurgica.tooltip.tank_lining.temperature_resistant": "Temperature Resistant",
-  "metallurgica.tooltip.tank_lining.temperature_resistant.max": "Withstands up to:"
 }

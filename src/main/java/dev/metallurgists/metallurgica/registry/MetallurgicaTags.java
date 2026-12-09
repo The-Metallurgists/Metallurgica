@@ -5,7 +5,9 @@ import dev.metallurgists.metallurgica.lang.MetallurgicaLang;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
@@ -19,6 +21,30 @@ public final class MetallurgicaTags {
         public final String id;
         NameSpace(String id) {
             this.id = id;
+        }
+    }
+
+    public enum Items {
+        MINERALS(NameSpace.COMMON)
+        ;
+
+        public final TagKey<Item> tag;
+
+        Items() {
+            this(NameSpace.MOD);
+        }
+
+        Items(NameSpace namespace) {
+            this(namespace, null);
+        }
+
+        Items(NameSpace namespace, String path) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(namespace.id, path == null ? MetallurgicaLang.asId(name()) : path);
+            this.tag = ItemTags.create(id);
+        }
+
+        Items(String namespace, String path) {
+            this.tag = ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
         }
     }
 
