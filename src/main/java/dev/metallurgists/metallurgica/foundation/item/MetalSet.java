@@ -2,6 +2,7 @@ package dev.metallurgists.metallurgica.foundation.item;
 
 import com.simibubi.create.AllTags;
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -20,6 +21,8 @@ import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 
 @Accessors(fluent = true)
 public class MetalSet {
@@ -43,10 +46,13 @@ public class MetalSet {
         this.material = material;
 
         this.block = block(material.name + "_block", Block::new)
+                .initialProperties(SharedProperties::copperMetal)
+                .properties(p -> p.mapColor(material.mapColor).requiresCorrectToolForDrops())
                 .tag(Tags.Blocks.STORAGE_BLOCKS)
                 .tag(material.storageBlocks.blocks())
                 .lang("Block of " + MetallurgicaLang.transform(material.name))
                 .blockstate((ctx, prov) -> prov.models().cubeAll(ctx.getName(), prov.modLoc("block/material/" + material.name + "/storage_block")))
+                .transform(pickaxeOnly())
                 .item()
                 .tag(Tags.Items.STORAGE_BLOCKS, material.storageBlocks.items())
                 .build()
@@ -86,10 +92,6 @@ public class MetalSet {
     }
     public static <T extends Block> BlockBuilder<T, CreateRegistrate> block(String name, NonNullFunction<Block.Properties, T> supplier) {
         return Metallurgica.REGISTRATE.block(name, supplier);
-    }
-
-    public static List<MetalSet> getMetalSets() {
-        return List.copyOf(ALL_SETS);
     }
 
     public static MetallurgicaCreativeTabs.Section makeSection() {

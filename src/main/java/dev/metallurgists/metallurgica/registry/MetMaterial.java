@@ -6,14 +6,17 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.MapColor;
 
 public enum MetMaterial {
-    HEMATITE,
+    HEMATITE(MapColor.TERRACOTTA_GRAY),
 
-    COBALT,
-    CADMIUM_COPPER,
-    URANIUM
+    COBALT(MapColor.ICE),
+    CADMIUM_COPPER(MapColor.COLOR_ORANGE),
+    URANIUM(MapColor.DIRT)
     ;
+
+    public final MapColor mapColor;
 
     public final String name;
     public final boolean isNatural;
@@ -29,11 +32,12 @@ public enum MetMaterial {
 
     public final TagKey<Item> minerals;
 
-    MetMaterial() {
-        this(true);
+    MetMaterial(MapColor mapColor) {
+        this(mapColor, true);
     }
 
-    MetMaterial(boolean natural) {
+    MetMaterial(MapColor mapColor, boolean natural) {
+        this.mapColor = mapColor;
         this.name = Lang.asId(name());
         this.isNatural = natural;
 
