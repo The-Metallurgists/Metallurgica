@@ -2,6 +2,8 @@
   "values": [
     "metallurgica:cobalt_dust",
     "metallurgica:cadmium_copper_dust",
-    "metallurgica:uranium_dust"
+    "metallurgica:uranium_dust",
+    "metallurgica:magnesium_dust",
+    "metallurgica:magnesium_oxide_dust"
   ]
 }

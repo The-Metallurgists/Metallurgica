@@ -2,6 +2,8 @@
   "values": [
     "metallurgica:cobalt_block",
     "metallurgica:cadmium_copper_block",
-    "metallurgica:uranium_block"
+    "metallurgica:uranium_block",
+    "metallurgica:magnesium_block",
+    "metallurgica:magnesium_oxide_block"
   ]
 }

@@ -22,7 +22,9 @@ public class MetallurgicaItems {
     public static final MetalSet
             COBALT = metal(MetMaterial.COBALT),
             CADMIUM_COPPER = metal(MetMaterial.CADMIUM_COPPER),
-            URANIUM = metal(MetMaterial.URANIUM)
+            URANIUM = metal(MetMaterial.URANIUM),
+            MAGNESIUM = metal(MetMaterial.MAGNESIUM),
+            MAGNESIUM_OXIDE = metal(MetMaterial.MAGNESIUM_OXIDE)
             ;
 
 

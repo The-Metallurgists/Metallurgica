@@ -2,6 +2,8 @@
   "values": [
     "metallurgica:cobalt_ingot",
     "metallurgica:cadmium_copper_ingot",
-    "metallurgica:uranium_ingot"
+    "metallurgica:uranium_ingot",
+    "metallurgica:magnesium_ingot",
+    "metallurgica:magnesium_oxide_ingot"
   ]
 }

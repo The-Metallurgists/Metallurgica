@@ -2,6 +2,8 @@
   "values": [
     "metallurgica:cobalt_sheet",
     "metallurgica:cadmium_copper_sheet",
-    "metallurgica:uranium_sheet"
+    "metallurgica:uranium_sheet",
+    "metallurgica:magnesium_sheet",
+    "metallurgica:magnesium_oxide_sheet"
   ]
 }
