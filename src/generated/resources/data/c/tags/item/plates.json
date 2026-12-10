@@ -1,5 +1,7 @@
 {
   "values": [
-    "metallurgica:cobalt_sheet"
+    "metallurgica:cobalt_sheet",
+    "metallurgica:cadmium_copper_sheet",
+    "metallurgica:uranium_sheet"
   ]
 }

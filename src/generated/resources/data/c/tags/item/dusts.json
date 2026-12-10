@@ -1,5 +1,7 @@
 {
   "values": [
-    "metallurgica:cobalt_dust"
+    "metallurgica:cobalt_dust",
+    "metallurgica:cadmium_copper_dust",
+    "metallurgica:uranium_dust"
   ]
 }

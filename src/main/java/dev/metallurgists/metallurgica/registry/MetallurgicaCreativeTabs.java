@@ -4,6 +4,7 @@ import com.simibubi.create.AllCreativeModeTabs;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import dev.metallurgists.metallurgica.Metallurgica;
+import dev.metallurgists.metallurgica.foundation.item.MetalSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -38,9 +39,7 @@ public class MetallurgicaCreativeTabs {
                 new Section("minerals", List.of(
                         List.of(MetallurgicaItems.HEMATITE)
                 )),
-                new Section("metals", List.of(
-                        List.of(MetallurgicaItems.COBALT_INGOT, MetallurgicaItems.COBALT_NUGGET, MetallurgicaItems.COBALT_SHEET, MetallurgicaItems.COBALT_DUST)
-                ))
+                MetalSet.makeSection()
         );
     }
 

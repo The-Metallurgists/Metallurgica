@@ -1,10 +1,21 @@
 {
+  "block.metallurgica.cadmium_copper_block": "Block of Cadmium Copper",
+  "block.metallurgica.cobalt_block": "Block of Cobalt",
+  "block.metallurgica.uranium_block": "Block of Uranium",
   "creative_mode_tab.metallurgica.main": "Metallurgica",
+  "item.metallurgica.cadmium_copper_dust": "Cadmium Copper Dust",
+  "item.metallurgica.cadmium_copper_ingot": "Cadmium Copper Ingot",
+  "item.metallurgica.cadmium_copper_nugget": "Cadmium Copper Nugget",
+  "item.metallurgica.cadmium_copper_sheet": "Cadmium Copper Sheet",
   "item.metallurgica.cobalt_dust": "Cobalt Dust",
   "item.metallurgica.cobalt_ingot": "Cobalt Ingot",
   "item.metallurgica.cobalt_nugget": "Cobalt Nugget",
   "item.metallurgica.cobalt_sheet": "Cobalt Sheet",
   "item.metallurgica.hematite": "Hematite",
+  "item.metallurgica.uranium_dust": "Uranium Dust",
+  "item.metallurgica.uranium_ingot": "Uranium Ingot",
+  "item.metallurgica.uranium_nugget": "Uranium Nugget",
+  "item.metallurgica.uranium_sheet": "Uranium Sheet",
   "metallurgica.section.metals": "Metals",
   "metallurgica.section.minerals": "Minerals"
 }

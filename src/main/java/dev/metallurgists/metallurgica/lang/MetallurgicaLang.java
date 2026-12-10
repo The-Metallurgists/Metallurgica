@@ -57,4 +57,22 @@ public class MetallurgicaLang extends Lang {
     public static LangBuilder text(String text) {
         return builder().text(text);
     }
+
+    public static String transform(String path) {
+        int pathLength = path.length();
+        StringBuilder stringBuilder = (new StringBuilder(pathLength)).append(Character.toUpperCase(path.charAt(0)));
+
+        for(int i = 1; i < pathLength; ++i) {
+            char posChar = path.charAt(i);
+            if (posChar == '_') {
+                stringBuilder.append(' ');
+            } else if (path.charAt(i - 1) == '_') {
+                stringBuilder.append(Character.toUpperCase(posChar));
+            } else {
+                stringBuilder.append(posChar);
+            }
+        }
+
+        return stringBuilder.toString();
+    }
 }

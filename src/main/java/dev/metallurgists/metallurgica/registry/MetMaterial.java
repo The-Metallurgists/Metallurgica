@@ -10,7 +10,9 @@ import net.minecraft.world.level.block.Block;
 public enum MetMaterial {
     HEMATITE,
 
-    COBALT
+    COBALT,
+    CADMIUM_COPPER,
+    URANIUM
     ;
 
     public final String name;

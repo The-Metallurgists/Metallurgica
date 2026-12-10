@@ -1,26 +1,28 @@
 package dev.metallurgists.metallurgica.registry;
 
 import com.simibubi.create.AllTags;
-import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.tterrag.registrate.util.nullness.NonNullFunction;
 import dev.metallurgists.metallurgica.Metallurgica;
+import dev.metallurgists.metallurgica.foundation.item.MetalSet;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.Tags;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MetallurgicaItems {
 
     public static final ItemEntry<Item>
             HEMATITE = mineral("hematite", MetMaterial.HEMATITE);
 
-    //Cobalt
-    public static final ItemEntry<Item>
-            COBALT_INGOT = ingot("cobalt", MetMaterial.COBALT),
-            COBALT_NUGGET = nugget("cobalt", MetMaterial.COBALT),
-            COBALT_SHEET = sheet("cobalt", MetMaterial.COBALT),
-            COBALT_DUST = dust("cobalt", MetMaterial.COBALT)
+    //Metals
+    public static final MetalSet
+            COBALT = metal(MetMaterial.COBALT),
+            CADMIUM_COPPER = metal(MetMaterial.CADMIUM_COPPER),
+            URANIUM = metal(MetMaterial.URANIUM)
             ;
 
 
@@ -32,12 +34,8 @@ public class MetallurgicaItems {
                 .register();
     }
 
-    public static ItemEntry<Item> ingot(String name, MetMaterial material) {
-        return item(name + "_ingot", Item::new)
-                .tag(Tags.Items.INGOTS, AllTags.AllItemTags.CREATE_INGOTS.tag)
-                .tag(material.ingots)
-                .model((ctx, prov) -> prov.generated(ctx::getEntry, prov.modLoc("item/material/" + name + "/ingot")))
-                .register();
+    public static MetalSet metal(MetMaterial material) {
+        return new MetalSet(material);
     }
 
     public static ItemEntry<Item> nugget(String name, MetMaterial material) {

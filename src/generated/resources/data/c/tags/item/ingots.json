@@ -1,5 +1,7 @@
 {
   "values": [
-    "metallurgica:cobalt_ingot"
+    "metallurgica:cobalt_ingot",
+    "metallurgica:cadmium_copper_ingot",
+    "metallurgica:uranium_ingot"
   ]
 }

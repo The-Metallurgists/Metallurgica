@@ -1,10 +1,21 @@
 {
+  "block.metallurgica.cadmium_copper_block": "ɹǝddoƆ ɯnıɯpɐƆ ɟo ʞɔoןᗺ",
+  "block.metallurgica.cobalt_block": "ʇןɐqoƆ ɟo ʞɔoןᗺ",
+  "block.metallurgica.uranium_block": "ɯnıuɐɹ∩ ɟo ʞɔoןᗺ",
   "creative_mode_tab.metallurgica.main": "ɐɔıbɹnןןɐʇǝW",
+  "item.metallurgica.cadmium_copper_dust": "ʇsnᗡ ɹǝddoƆ ɯnıɯpɐƆ",
+  "item.metallurgica.cadmium_copper_ingot": "ʇobuI ɹǝddoƆ ɯnıɯpɐƆ",
+  "item.metallurgica.cadmium_copper_nugget": "ʇǝbbnN ɹǝddoƆ ɯnıɯpɐƆ",
+  "item.metallurgica.cadmium_copper_sheet": "ʇǝǝɥS ɹǝddoƆ ɯnıɯpɐƆ",
   "item.metallurgica.cobalt_dust": "ʇsnᗡ ʇןɐqoƆ",
   "item.metallurgica.cobalt_ingot": "ʇobuI ʇןɐqoƆ",
   "item.metallurgica.cobalt_nugget": "ʇǝbbnN ʇןɐqoƆ",
   "item.metallurgica.cobalt_sheet": "ʇǝǝɥS ʇןɐqoƆ",
   "item.metallurgica.hematite": "ǝʇıʇɐɯǝH",
+  "item.metallurgica.uranium_dust": "ʇsnᗡ ɯnıuɐɹ∩",
+  "item.metallurgica.uranium_ingot": "ʇobuI ɯnıuɐɹ∩",
+  "item.metallurgica.uranium_nugget": "ʇǝbbnN ɯnıuɐɹ∩",
+  "item.metallurgica.uranium_sheet": "ʇǝǝɥS ɯnıuɐɹ∩",
   "metallurgica.section.metals": "sןɐʇǝW",
   "metallurgica.section.minerals": "sןɐɹǝuıW"
 }
