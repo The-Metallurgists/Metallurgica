@@ -51,7 +51,7 @@ public class MetalSet {
                 .tag(Tags.Blocks.STORAGE_BLOCKS)
                 .tag(material.storageBlocks.blocks())
                 .lang("Block of " + MetallurgicaLang.transform(material.name))
-                .blockstate((ctx, prov) -> prov.models().cubeAll(ctx.getName(), prov.modLoc("block/material/" + material.name + "/storage_block")))
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.get(), prov.models().cubeAll(ctx.getName(), prov.modLoc("block/material/" + material.name + "/storage_block"))))
                 .transform(pickaxeOnly())
                 .item()
                 .tag(Tags.Items.STORAGE_BLOCKS, material.storageBlocks.items())
