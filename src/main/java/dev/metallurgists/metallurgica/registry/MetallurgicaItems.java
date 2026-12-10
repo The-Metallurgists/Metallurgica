@@ -40,30 +40,6 @@ public class MetallurgicaItems {
         return new MetalSet(material);
     }
 
-    public static ItemEntry<Item> nugget(String name, MetMaterial material) {
-        return item(name + "_nugget", Item::new)
-                .tag(Tags.Items.NUGGETS)
-                .tag(material.nuggets)
-                .model((ctx, prov) -> prov.generated(ctx::getEntry, prov.modLoc("item/material/" + name + "/nugget")))
-                .register();
-    }
-
-    public static ItemEntry<Item> sheet(String name, MetMaterial material) {
-        return item(name + "_sheet", Item::new)
-                .tag(AllTags.AllItemTags.PLATES.tag)
-                .tag(material.plates)
-                .model((ctx, prov) -> prov.generated(ctx::getEntry, prov.modLoc("item/material/" + name + "/sheet")))
-                .register();
-    }
-
-    public static ItemEntry<Item> dust(String name, MetMaterial material) {
-        return item(name + "_dust", Item::new)
-                .tag(Tags.Items.DUSTS)
-                .tag(material.dusts)
-                .model((ctx, prov) -> prov.generated(ctx::getEntry, prov.modLoc("item/material/" + name + "/dust")))
-                .register();
-    }
-
     public static <T extends Item> ItemBuilder<T, CreateRegistrate> item(String name, NonNullFunction<Item.Properties, T> supplier) {
         return Metallurgica.REGISTRATE.item(name, supplier);
     }
