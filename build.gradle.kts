@@ -107,12 +107,12 @@ repositories {
         url = uri("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
     }
 
-//    maven {
-//        url = uri("https://maven.metallurgists.dev/releases")
-//    }
-//    maven {
-//        url = uri("https://maven.metallurgists.dev/snapshots")
-//    }
+    maven {
+        url = uri("https://maven.metallurgists.dev/releases")
+    }
+    maven {
+        url = uri("https://maven.metallurgists.dev/snapshots")
+    }
 
 
     maven {
@@ -152,8 +152,7 @@ dependencies {
     implementation("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
     implementation("com.tterrag.registrate:Registrate:${property("registrate_version")}")
 
-    //implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
-    implementation("maven.modrinth:hC1xYvnS:1.3.3a")
+    implementation("com.drmangotea:tfmg:${property("minecraft_version")}-${property("tfmg_version")}") { isTransitive = false }
 
     //Later
     compileOnly("dev.latvian.mods:kubejs-neoforge:${property("kubejs_version")}")
