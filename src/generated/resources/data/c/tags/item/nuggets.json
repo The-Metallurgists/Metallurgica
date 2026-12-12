@@ -4,6 +4,10 @@
     "metallurgica:cadmium_copper_nugget",
     "metallurgica:uranium_nugget",
     "metallurgica:magnesium_nugget",
-    "metallurgica:magnesium_oxide_nugget"
+    "metallurgica:magnesium_oxide_nugget",
+    "metallurgica:thorium_nugget",
+    "metallurgica:titanium_nugget",
+    "metallurgica:titanium_aluminide_nugget",
+    "metallurgica:tungsten_nugget"
   ]
 }

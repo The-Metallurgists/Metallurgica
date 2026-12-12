@@ -4,6 +4,10 @@
     "metallurgica:cadmium_copper_ingot",
     "metallurgica:uranium_ingot",
     "metallurgica:magnesium_ingot",
-    "metallurgica:magnesium_oxide_ingot"
+    "metallurgica:magnesium_oxide_ingot",
+    "metallurgica:thorium_ingot",
+    "metallurgica:titanium_ingot",
+    "metallurgica:titanium_aluminide_ingot",
+    "metallurgica:tungsten_ingot"
   ]
 }

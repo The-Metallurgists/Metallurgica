@@ -4,6 +4,10 @@
     "metallurgica:cadmium_copper_sheet",
     "metallurgica:uranium_sheet",
     "metallurgica:magnesium_sheet",
-    "metallurgica:magnesium_oxide_sheet"
+    "metallurgica:magnesium_oxide_sheet",
+    "metallurgica:thorium_sheet",
+    "metallurgica:titanium_sheet",
+    "metallurgica:titanium_aluminide_sheet",
+    "metallurgica:tungsten_sheet"
   ]
 }

@@ -24,7 +24,11 @@ public class MetallurgicaItems {
             CADMIUM_COPPER = metal(MetMaterial.CADMIUM_COPPER),
             URANIUM = metal(MetMaterial.URANIUM),
             MAGNESIUM = metal(MetMaterial.MAGNESIUM),
-            MAGNESIUM_OXIDE = metal(MetMaterial.MAGNESIUM_OXIDE)
+            MAGNESIUM_OXIDE = metal(MetMaterial.MAGNESIUM_OXIDE),
+            THORIUM = metal(MetMaterial.THORIUM),
+            TITANIUM = metal(MetMaterial.TITANIUM),
+            TITANIUM_ALUMINIDE = metal(MetMaterial.TITANIUM_ALUMINIDE),
+            TUNGSTEN = metal(MetMaterial.TUNGSTEN)
             ;
 
 

@@ -15,7 +15,11 @@ public enum MetMaterial {
     CADMIUM_COPPER(MapColor.COLOR_ORANGE),
     URANIUM(MapColor.DIRT),
     MAGNESIUM(MapColor.TERRACOTTA_PURPLE),
-    MAGNESIUM_OXIDE(MapColor.SNOW)
+    MAGNESIUM_OXIDE(MapColor.SNOW),
+    THORIUM(MapColor.COLOR_GRAY),
+    TITANIUM(MapColor.GLOW_LICHEN),
+    TITANIUM_ALUMINIDE(MapColor.COLOR_LIGHT_GRAY),
+    TUNGSTEN(MapColor.SAND)
     ;
 
     public final MapColor mapColor;

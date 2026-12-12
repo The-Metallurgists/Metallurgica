@@ -4,6 +4,10 @@
     "metallurgica:cadmium_copper_dust",
     "metallurgica:uranium_dust",
     "metallurgica:magnesium_dust",
-    "metallurgica:magnesium_oxide_dust"
+    "metallurgica:magnesium_oxide_dust",
+    "metallurgica:thorium_dust",
+    "metallurgica:titanium_dust",
+    "metallurgica:titanium_aluminide_dust",
+    "metallurgica:tungsten_dust"
   ]
 }

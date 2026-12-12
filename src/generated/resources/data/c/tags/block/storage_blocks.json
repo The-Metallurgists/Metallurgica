@@ -4,6 +4,10 @@
     "metallurgica:cadmium_copper_block",
     "metallurgica:uranium_block",
     "metallurgica:magnesium_block",
-    "metallurgica:magnesium_oxide_block"
+    "metallurgica:magnesium_oxide_block",
+    "metallurgica:thorium_block",
+    "metallurgica:titanium_block",
+    "metallurgica:titanium_aluminide_block",
+    "metallurgica:tungsten_block"
   ]
 }
